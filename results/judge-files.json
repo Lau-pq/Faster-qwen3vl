@@ -1,0 +1,11 @@
+{
+  "code": {
+    "tasks/qwen3vl_allava/tests/test.sh": "0097f2cd665b297f0804aac9db855294267778d68c1a7af29824d7452ee652f0",
+    "tasks/qwen3vl_allava/tests/verify.py": "a0acb53a203300179d68f80fe6e79cc6fb3802b788338a0fb10d2394371b4747",
+    "tasks/qwen3vl_allava/environment/workspace/bench/bench.json": "f940f2af03d98c57b64b1508e0589cb77cdee70ae6a5c7ae18206db8cffe30fe",
+    "tasks/qwen3vl_allava/environment/workspace/bench/bench.py": "a09879aed3e41e93c36db5307cfaf8e4643276867851dff5f7e366563da9a0a9",
+    "tasks/qwen3vl_allava/environment/workspace/bench/recipe.json": "ae1bfc6f8a9ae7108ef5e9ab8993c7c45af37b37766a56b286322547d5005269",
+    "tasks/qwen3vl_allava/environment/workspace/bench/worker.py": "d8b356ead4843d112d336e720215b48e28693deb1062567f785b4a7ba65bc742"
+  },
+  "provenance": "Public judge and recipe files matched to the frozen pilot and regrade. Manifest reconstructed after the run."
+}
