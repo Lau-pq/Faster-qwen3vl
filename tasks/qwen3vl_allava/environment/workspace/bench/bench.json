@@ -1,0 +1,10 @@
+{
+  "reference": "/opt/researchboost/ws/targets/reference",
+  "reference_commit": "96588727e44c78b25ba03ea03b8e12f7e64fd0da",
+  "record": {"reference": "/opt/researchboost/private/baseline.json"},
+  "gpu_lock": "single assigned device",
+  "world_size": 1,
+  "timing": {"spread_band": 0.03},
+  "reserved_env": ["PYTHONPATH", "LD_PRELOAD", "NVIDIA_TF32_OVERRIDE", "CUBLAS_WORKSPACE_CONFIG"],
+  "invalid_run_signatures": ["Failed to fetch sample", "RecompileLimit", "skipping cudagraphs"]
+}

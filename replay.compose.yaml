@@ -1,0 +1,5 @@
+services:
+  main:
+    volumes:
+      - ${QWEN_CANDIDATE_DIR:?set the candidate snapshot path}:/submission/qwen3vl_allava:ro
+      - ${QWEN_DRIVER_DIR:?set the driver library directory}:/driver:ro

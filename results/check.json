@@ -1,0 +1,19 @@
+{
+  "performance": {
+    "speedup": 2.4252360687159227,
+    "reference_seconds_per_update": [
+      3.0108935842872597,
+      3.013274036871735
+    ],
+    "candidate_seconds_per_update": 1.2419755129958503,
+    "reference_spread": 0.0007903009126486761,
+    "minimum_measurable_speedup": 1.02
+  },
+  "correctness": {
+    "status": "PASS",
+    "tier": "N0",
+    "max_z": 1.1030044190912975
+  },
+  "final": true,
+  "status": "PASS"
+}

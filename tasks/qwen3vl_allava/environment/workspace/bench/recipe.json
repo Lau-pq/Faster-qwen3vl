@@ -1,0 +1,41 @@
+{
+  "upstream_commit": "96588727e44c78b25ba03ea03b8e12f7e64fd0da",
+  "entry": "qwenvl/train/train_qwen.py",
+  "attention": "flash_attention_2",
+  "world_size": 1,
+  "train_args": {
+    "tune_mm_vision": "true",
+    "tune_mm_mlp": "true",
+    "tune_mm_llm": "true",
+    "bf16": "true",
+    "tf32": "false",
+    "data_flatten": "true",
+    "data_packing": "false",
+    "gradient_checkpointing": "true",
+    "gradient_checkpointing_kwargs": "{\"use_reentrant\": false}",
+    "per_device_train_batch_size": "1",
+    "gradient_accumulation_steps": "8",
+    "model_max_length": "2048",
+    "min_pixels": "3136",
+    "max_pixels": "50176",
+    "optim": "adamw_torch",
+    "learning_rate": "1e-5",
+    "lr_scheduler_type": "cosine",
+    "max_grad_norm": "1.0",
+    "seed": "42",
+    "data_seed": "42",
+    "max_steps": "116",
+    "logging_steps": "1",
+    "save_strategy": "no",
+    "report_to": "none",
+    "dataloader_num_workers": "2",
+    "disable_tqdm": "true",
+    "warmup_steps": "4",
+    "weight_decay": "0.0"
+  },
+  "timing": {
+    "warmup_updates": 20,
+    "windows": 3,
+    "updates_per_window": 32
+  }
+}

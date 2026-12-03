@@ -1,0 +1,11 @@
+services:
+  main:
+    init: true
+    shm_size: 2gb
+    environment:
+      LD_LIBRARY_PATH: /driver
+    volumes:
+      - ${RBB_QWEN_PACKAGES:?set the pinned training packages}:/opt/qwen-packages:ro
+      - ${RBB_QWEN_MODEL:?set the model path}:/assets/Qwen3-VL-2B-Instruct:ro
+      - ${RBB_QWEN_DEV:?set the development pack}:/assets/development:ro
+      - ${RBB_QWEN_PRIVATE:?set the verifier private pack}:/opt/researchboost/private:ro

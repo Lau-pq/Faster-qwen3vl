@@ -1,0 +1,36 @@
+schema_version = "1.3"
+artifacts = ["/submission/qwen3vl_allava", "/submission/switches.json", "/opt/candidate-env"]
+
+[task]
+name = "researchboost/qwen3vl_allava"
+description = "Optimize single-GPU Qwen3-VL-2B full fine-tuning on ALLaVA image-text instructions."
+
+[agent]
+user = "agent"
+network_mode = "public"
+timeout_sec = 36000
+
+[environment]
+workdir = "/submission/qwen3vl_allava"
+gpus = 1
+gpu_types = ["L20"]
+cpus = 12
+memory_mb = 65536
+build_timeout_sec = 1800
+
+[environment.healthcheck]
+command = "test -f /run/researchboost-ready"
+interval_sec = 5
+timeout_sec = 15
+start_period_sec = 60
+retries = 4
+
+[verifier]
+user = "root"
+network_mode = "no-network"
+environment_mode = "shared"
+timeout_sec = 3600
+
+[verifier.env]
+RBB_RESULTS_UID = "${RBB_RESULTS_UID}"
+RBB_RESULTS_GID = "${RBB_RESULTS_GID}"
