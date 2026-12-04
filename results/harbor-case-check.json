@@ -1,29 +1,29 @@
 {
   "performance": {
-    "speedup": 2.4252360687159227,
+    "speedup": 11.716174409763182,
     "reference_seconds_per_update": [
-      3.0108935842872597,
-      3.013274036871735
+      2.99750934272015,
+      2.983315568882972
     ],
-    "candidate_seconds_per_update": 1.2419755129958503,
-    "reference_spread": 0.0007903009126486761,
+    "candidate_seconds_per_update": 0.2552379600383574,
+    "reference_spread": 0.004746426804650753,
     "minimum_measurable_speedup": 1.02
   },
   "correctness": {
     "status": "PASS",
-    "tier": "N0",
-    "max_z": 1.1030044190912975
+    "tier": "N1",
+    "max_z": 2.2074589822287654
   },
   "final": true,
   "status": "PASS",
   "evaluator_sha256": "a3573b49ff48baa9c8fc91e1d2d4183431d10b18f7f4f90d2ed7229b2d347353",
-  "source_digest": "872e689062cad6417e685510bd3e98ae53b5d6c1df6b00c2ba740b08f22ec330",
+  "source_digest": "d3d8c62541424dfdf1a75ea2bdcee0c1db1f64aacab335cd171f4e31f8c5f451",
   "provenance": {
     "original_report": "results/check.json",
     "judge_manifest": "results/judge-files.json",
-    "judged_commit": "05fea2e11739c26031ad9e5e85b4b478e0deb18d",
-    "harbor_source_sha256": "fc243eb9040afd93b26b97ffd81718f230b9b9c57db59063841040ee3157493f",
+    "judged_commit": "a4cd60676a8504ebb2258c0a6fbde0f75dcb1600",
+    "harbor_source_sha256": "ad24be7c1444d65d26b8a9d6c5a5ba71b0a9ccf7294be61567b945bcdbf2b081",
     "source_digest_encoding": "SHA-256 of the sorted JSON map from path to file SHA-256",
-    "notes": "Compatibility record derived after evaluation. Harbor checked the production trajectory before assigning N0."
+    "notes": "Compatibility record derived after evaluation. The frozen Harbor verifier accepted the production trajectory at N1."
   }
 }

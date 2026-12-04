@@ -1,18 +1,18 @@
 {
   "performance": {
-    "speedup": 2.4252360687159227,
+    "speedup": 11.716174409763182,
     "reference_seconds_per_update": [
-      3.0108935842872597,
-      3.013274036871735
+      2.99750934272015,
+      2.983315568882972
     ],
-    "candidate_seconds_per_update": 1.2419755129958503,
-    "reference_spread": 0.0007903009126486761,
+    "candidate_seconds_per_update": 0.2552379600383574,
+    "reference_spread": 0.004746426804650753,
     "minimum_measurable_speedup": 1.02
   },
   "correctness": {
     "status": "PASS",
-    "tier": "N0",
-    "max_z": 1.1030044190912975
+    "tier": "N1",
+    "max_z": 2.2074589822287654
   },
   "final": true,
   "status": "PASS"
