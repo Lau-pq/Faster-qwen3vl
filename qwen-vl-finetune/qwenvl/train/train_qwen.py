@@ -26,8 +26,6 @@ project_root = Path(__file__).parent.parent.parent
 sys.path.append(str(project_root))
 
 from trainer import replace_qwen2_vl_attention_class
-from fast_opt import enable_fused_adamw, enable_fused_clip
-import fast_head
 
 from transformers import (
     Qwen2VLForConditionalGeneration,
@@ -41,7 +39,8 @@ from qwenvl.train.argument import (
     DataArguments,
     TrainingArguments,
 )
-from transformers import AutoProcessor, Trainer
+from transformers import AutoProcessor
+from fast_trainer import FastTrainer as Trainer
 
 local_rank = None
 
@@ -98,12 +97,6 @@ def train(attn_implementation="flash_attention_2"):
         (ModelArguments, DataArguments, TrainingArguments)
     )
     model_args, data_args, training_args = parser.parse_args_into_dataclasses()
-
-    training_args.gradient_checkpointing = False
-    training_args.dataloader_num_workers = 6
-    training_args.dataloader_prefetch_factor = 4
-    training_args.persistent_workers = True
-    training_args.ddp_find_unused_parameters = False
 
     local_rank = training_args.local_rank
     os.makedirs(training_args.output_dir, exist_ok=True)
@@ -195,13 +188,6 @@ def train(attn_implementation="flash_attention_2"):
     trainer = Trainer(
         model=model, processing_class=tokenizer, args=training_args, **data_module
     )
-    if torch.distributed.is_initialized() and torch.distributed.get_world_size() == 1:
-        from accelerate.utils import DistributedType
-
-        trainer.accelerator.state.distributed_type = DistributedType.NO
-
-    optimizer = enable_fused_adamw(trainer.create_optimizer())
-    enable_fused_clip(optimizer, trainer.accelerator)
 
     if list(pathlib.Path(training_args.output_dir).glob("checkpoint-*")):
         logging.info("checkpoint found, resume training")
