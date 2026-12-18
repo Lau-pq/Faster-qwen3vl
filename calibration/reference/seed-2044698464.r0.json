@@ -1,0 +1,154 @@
+{
+  "schema": "numerics-trajectory@1",
+  "case": {
+    "seed": 2044698464
+  },
+  "rank": 0,
+  "steps": [
+    {
+      "step": 1,
+      "losses": {
+        "loss": 1.642
+      }
+    },
+    {
+      "step": 2,
+      "losses": {
+        "loss": 1.7207,
+        "realized_step": 2.4960365639640472e-06
+      }
+    },
+    {
+      "step": 3,
+      "losses": {
+        "loss": 1.7199
+      }
+    },
+    {
+      "step": 4,
+      "losses": {
+        "loss": 1.4649
+      }
+    },
+    {
+      "step": 5,
+      "losses": {
+        "loss": 1.7051
+      }
+    },
+    {
+      "step": 6,
+      "losses": {
+        "loss": 1.6127
+      }
+    },
+    {
+      "step": 7,
+      "losses": {
+        "loss": 1.464
+      }
+    },
+    {
+      "step": 8,
+      "losses": {
+        "loss": 1.713
+      }
+    },
+    {
+      "step": 9,
+      "losses": {
+        "loss": 1.5638
+      }
+    },
+    {
+      "step": 10,
+      "losses": {
+        "loss": 1.4777
+      }
+    },
+    {
+      "step": 11,
+      "losses": {
+        "loss": 1.4808
+      }
+    },
+    {
+      "step": 12,
+      "losses": {
+        "loss": 1.4898
+      }
+    },
+    {
+      "step": 13,
+      "losses": {
+        "loss": 1.3064
+      }
+    },
+    {
+      "step": 14,
+      "losses": {
+        "loss": 1.4344
+      }
+    },
+    {
+      "step": 15,
+      "losses": {
+        "loss": 1.6183
+      }
+    },
+    {
+      "step": 16,
+      "losses": {
+        "loss": 1.4699
+      }
+    },
+    {
+      "step": 17,
+      "losses": {
+        "loss": 1.3578
+      }
+    },
+    {
+      "step": 18,
+      "losses": {
+        "loss": 1.4032
+      }
+    },
+    {
+      "step": 19,
+      "losses": {
+        "loss": 1.5519
+      }
+    },
+    {
+      "step": 20,
+      "losses": {
+        "loss": 1.4366
+      }
+    },
+    {
+      "step": 21,
+      "losses": {
+        "loss": 1.5412
+      }
+    },
+    {
+      "step": 22,
+      "losses": {
+        "loss": 1.4385
+      }
+    },
+    {
+      "step": 23,
+      "losses": {
+        "loss": 1.2628
+      }
+    },
+    {
+      "step": 24,
+      "losses": {
+        "loss": 1.4587
+      }
+    }
+  ]
+}

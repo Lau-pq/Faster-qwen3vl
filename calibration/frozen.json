@@ -1,0 +1,89 @@
+{
+  "schema": "numerics-trajectory-frozen@2",
+  "spec": {
+    "endpoints": [
+      {
+        "name": "training_loss",
+        "loss": "loss",
+        "steps": [
+          1,
+          25
+        ]
+      },
+      {
+        "name": "tail_loss",
+        "loss": "loss",
+        "steps": [
+          17,
+          25
+        ]
+      },
+      {
+        "name": "first_nonzero_step",
+        "loss": "realized_step",
+        "steps": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "k": 3.0,
+  "reference_seeds": [
+    948509342,
+    1524346851,
+    1739249497,
+    1992694465,
+    2044698464,
+    2097500404
+  ],
+  "reference_values": {
+    "948509342": {
+      "training_loss": 1.519475,
+      "tail_loss": 1.4514375,
+      "first_nonzero_step": 2.493488535515143e-06
+    },
+    "1524346851": {
+      "training_loss": 1.52405,
+      "tail_loss": 1.4596875,
+      "first_nonzero_step": 2.5014157812640454e-06
+    },
+    "1739249497": {
+      "training_loss": 1.5648375,
+      "tail_loss": 1.463075,
+      "first_nonzero_step": 2.4945322694935213e-06
+    },
+    "1992694465": {
+      "training_loss": 1.5120624999999999,
+      "tail_loss": 1.46635,
+      "first_nonzero_step": 2.495185970698029e-06
+    },
+    "2044698464": {
+      "training_loss": 1.5139208333333334,
+      "tail_loss": 1.4313375,
+      "first_nonzero_step": 2.4960365639640472e-06
+    },
+    "2097500404": {
+      "training_loss": 1.4904958333333334,
+      "tail_loss": 1.4034375,
+      "first_nonzero_step": 2.4945436311768655e-06
+    }
+  },
+  "endpoints": {
+    "training_loss": {
+      "reference_mean": 1.5208069444444445,
+      "sigma_seed": 0.02446887246906586,
+      "delta": 0.07340661740719759
+    },
+    "tail_loss": {
+      "reference_mean": 1.4458874999999998,
+      "sigma_seed": 0.024286092985492787,
+      "delta": 0.07285827895647837
+    },
+    "first_nonzero_step": {
+      "reference_mean": 2.495867125351942e-06,
+      "sigma_seed": 2.8450458745927216e-09,
+      "delta": 8.535137623778165e-09
+    }
+  }
+}
