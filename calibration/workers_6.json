@@ -1,0 +1,51 @@
+{
+  "gate": "same_seed_trajectory",
+  "seed_checks": [
+    {
+      "seed_index": 0,
+      "seed": 948509342,
+      "reference_sha256": "c1c095b4f4e07b07dd686572e73f23e01353d5b9aec57e1cf23a02cccdea1a93",
+      "candidate_sha256": "8d6c3d5b3e83b807c2fb893e16337ffc2ddbe4b23e6550141b3b830c5c8029ef",
+      "structural_differences": [],
+      "critical_t": 4.191796209660972,
+      "status": "PASS",
+      "z": {
+        "training_loss": 0.08911310770253844,
+        "tail_loss": 0.28628936355406615,
+        "text_moment_1": 2.028804215595196,
+        "text_moment_2": 0.31583155310877864,
+        "vision_moment_1": 1.777962894605484,
+        "vision_moment_2": 0.8004205461426356,
+        "merger_moment_1": 1.076781373925254,
+        "merger_moment_2": 0.44515801779462416
+      },
+      "exceeds": false,
+      "max_z": 2.028804215595196
+    },
+    {
+      "seed_index": 1,
+      "seed": 1739249497,
+      "reference_sha256": "cc70f8445b88ee9e7284fa2c06a60869af39afed7e2e3ed970da7b1a911c8f4c",
+      "candidate_sha256": "f8a247407031a656d67c772f776b1d804569c4b2c90d3ee268ab8272aba12a69",
+      "structural_differences": [],
+      "critical_t": 4.191796209660972,
+      "status": "PASS",
+      "z": {
+        "training_loss": 1.3392427043278952,
+        "tail_loss": 1.8266315220619145,
+        "text_moment_1": 0.16606449571224077,
+        "text_moment_2": 0.30403820825785255,
+        "vision_moment_1": 0.4870803571168299,
+        "vision_moment_2": 0.17238156015989592,
+        "merger_moment_1": 0.4016013287133516,
+        "merger_moment_2": 0.08532121134807094
+      },
+      "exceeds": false,
+      "max_z": 1.8266315220619145
+    }
+  ],
+  "max_z": 2.028804215595196,
+  "status": "PASS",
+  "tier": "N0",
+  "measured_tier": "N0"
+}

@@ -1,0 +1,157 @@
+{
+  "device": "NVIDIA L20",
+  "seed": 42,
+  "deterministic": true,
+  "test_sha256": "e09eb08db9794e1e140031675761704e44ca740a7557b4452af475f0a50ef187",
+  "non_first_lt_keys": [
+    [
+      "wg",
+      2048,
+      6144,
+      1431,
+      2048,
+      6144
+    ]
+  ],
+  "cases": [
+    {
+      "case": "single",
+      "limits": [
+        3072,
+        2048,
+        2048
+      ],
+      "groups_T_P_R": [
+        [
+          1562,
+          1384,
+          897
+        ]
+      ],
+      "vision_tensors": 315,
+      "total_tensors": 625,
+      "repeats": [
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        },
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        },
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        }
+      ]
+    },
+    {
+      "case": "long",
+      "limits": [
+        3072,
+        2048,
+        2048
+      ],
+      "groups_T_P_R": [
+        [
+          2421,
+          876,
+          1978
+        ],
+        [
+          1431,
+          508,
+          1176
+        ]
+      ],
+      "vision_tensors": 315,
+      "total_tensors": 625,
+      "repeats": [
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        },
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        },
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        }
+      ]
+    },
+    {
+      "case": "patch_split",
+      "limits": [
+        3072,
+        708,
+        2048
+      ],
+      "groups_T_P_R": [
+        [
+          789,
+          708,
+          456
+        ],
+        [
+          773,
+          676,
+          441
+        ]
+      ],
+      "vision_tensors": 315,
+      "total_tensors": 625,
+      "repeats": [
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        },
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        },
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        }
+      ]
+    },
+    {
+      "case": "loss_split",
+      "limits": [
+        3072,
+        2048,
+        456
+      ],
+      "groups_T_P_R": [
+        [
+          789,
+          708,
+          456
+        ],
+        [
+          773,
+          676,
+          441
+        ]
+      ],
+      "vision_tensors": 315,
+      "total_tensors": 625,
+      "repeats": [
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        },
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        },
+        {
+          "vision_mismatches": [],
+          "all_flat_gradients_bitwise": true
+        }
+      ]
+    }
+  ]
+}

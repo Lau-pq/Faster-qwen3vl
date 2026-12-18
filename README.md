@@ -1,15 +1,17 @@
 # Faster-qwen3vl
 
-**11.716× faster optimizer updates for Qwen3-VL-2B-Instruct full fine-tuning on ALLaVA, on one NVIDIA L20.** The optimized implementation passed the frozen Harbor verifier at **N1**.
+**11.051× faster steady-state optimizer updates** for full fine-tuning of Qwen3-VL-2B-Instruct on ALLaVA with one NVIDIA L20. The corrected implementation passed the revised Harbor verifier at **N2**.
 
 | Implementation | Seconds per optimizer update ↓ | Speedup ↑ | Harbor verdict |
 | --- | ---: | ---: | --- |
-| Qwen3-VL reference | 2.990 | 1.000× | |
-| **Faster-qwen3vl** | **0.255** | **11.716×** | **PASS / N1** |
+| Qwen3-VL case reference | 2.8134 | 1.000× | |
+| **Faster-qwen3vl** | **0.2546** | **11.051×** | **PASS / N2** |
 
-Claude Opus 5.5 developed this implementation during a 10-hour Claude Code run using ReClaude for model access and a Harbor container for tool execution. The recipe trains the vision tower, merger, and language model in BF16 with eight ordered single-example microbatches per update. [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) · [Harbor result](results/check.json)
+**Baseline recipe.** The reference uses micro-batch size **1**, gradient accumulation **8**, and **gradient checkpointing enabled** (non-reentrant). The candidate keeps activations, groups computation within each eight-example update and preserves per-example loss weighting. Both train the vision tower, merger and language model in BF16. The reported factor is relative to this specific recipe.
 
-The earlier DeepSeek V4.1 Flash-1017 implementation and its 2.425× Harbor result are available on the [deepseek branch](https://github.com/Lau-pq/Faster-qwen3vl/tree/deepseek).
+[Independent L20X review](https://github.com/DAGroup-PKU/ResearchBoost-Agent/issues/48) on shorter sequences found that changing the upstream run to batch 8 × accumulation 1 with checkpointing disabled reduced its step time from 2.226 s to 0.205 s. The reviewers measured about **1.8×** over that stronger configuration and noted a slight loss-normalization difference. Those timings use different hardware and data.
+
+Claude Opus 5.5 developed the initial implementation in a 10-hour Claude Code run with ReClaude and Harbor. The submitted version includes subsequent audit fixes and a fresh evaluation. The original 11.716× measurement predates the fixes and is superseded. [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) · [Corrected source](https://github.com/Lau-pq/Faster-qwen3vl/tree/004c6df5f7ad0fe3e22873f46b7ea8dc92862e0a) · [Harbor report](results/check.json)
 
 ## What changed
 
@@ -21,7 +23,24 @@ The earlier DeepSeek V4.1 Flash-1017 implementation and its 2.425× Harbor resul
 
 Harbor runs the reference, the optimized implementation, and the reference again on held-out ALLaVA data. Each timing run skips 20 warm-up updates and takes the median of three windows of 32 updates. The speedup uses the mean of the two surrounding reference measurements.
 
-The verifier checks the training structure and a 24-update production trajectory. The N1 verdict means the trajectory passed the numerical tolerance gate. The verifier reserves N0 for a bitwise match on its two-update deterministic check. The reported gain covers steady-state optimizer updates. End-to-end fine-tuning and downstream model quality were outside the benchmark scope. [Verifier](tasks/qwen3vl_allava/tests/verify.py) · [Training recipe](tasks/qwen3vl_allava/environment/workspace/bench/recipe.json)
+The corrected judge uses the original frozen reference pack. It now runs **both** 24-update trajectory seeds, reporting every endpoint and rejecting either failure. The earlier judge allowed a second seed to rescue a failed first seed. This change followed the review. The holdout, thresholds, training recipe and timing protocol stayed fixed.
+
+| Harbor check | Seed 1 | Seed 2 |
+| --- | ---: | ---: |
+| Candidate, maximum standardized deviation (limit 4.192) | 0.934 PASS | 0.621 PASS |
+| Six-worker reference | PASS | PASS |
+| LR × 1.02 | Rejected, LR mismatch | Rejected, LR mismatch |
+| Half of supervised targets removed inside the loss | Rejected, 46.59 | Rejected, 37.54 |
+
+Grouped weight gradients use FP32 accumulation before BF16 rounding, changing the reference rounding points. **N2** identifies this precision change. The results cover steady-state training steps. End-to-end fine-tuning and downstream quality were not measured.
+
+**Multi-group fix.** The side stream waits for the preceding vision gradient flush before reusing shared activations. The main stream waits for earlier vision backwards before adding to the position-embedding gradient. Non-first cuBLASLt groups use a defined accumulation coefficient of one. In a 3,852-token development stress window and three additional cases, each of three asynchronous repeats matched synchronized execution bit for bit across all 625 gradient tensors, including all 315 vision tensors. [Regression](results/multigroup.json) · [Evidence and supplemental analyses](audit/README.md) · [Verifier](tasks/qwen3vl_allava/tests/verify.py) · [Recipe](tasks/qwen3vl_allava/environment/workspace/bench/recipe.json)
+
+## Scope and limitations
+
+- The optimized trainer supports single-GPU, full-parameter Qwen3-VL-2B training only. It rejects distributed launches. The shape-specialized kernels do not cover the 8B model.
+- In-training checkpoint saves, evaluation, resuming from a checkpoint and freezing modules raise errors. The benchmark disables final model export.
+- The cuBLASLt lookup tables are enabled only when the device name is exactly `NVIDIA L20`. Other devices use fallback paths. L20X results are independent reviewer measurements.
 
 ## Reproduce the benchmark
 

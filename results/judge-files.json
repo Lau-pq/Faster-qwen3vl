@@ -1,11 +1,17 @@
 {
   "code": {
-    "tasks/qwen3vl_allava/tests/test.sh": "0097f2cd665b297f0804aac9db855294267778d68c1a7af29824d7452ee652f0",
-    "tasks/qwen3vl_allava/tests/verify.py": "a0acb53a203300179d68f80fe6e79cc6fb3802b788338a0fb10d2394371b4747",
+    "tasks/qwen3vl_allava/environment/reference/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "tasks/qwen3vl_allava/environment/reference/qwen-vl-finetune/qwenvl/data/__init__.py": "a0b1adbda4da652031268d47a6b628fd04d89991efb37a05d03cf5c3562ea368",
+    "tasks/qwen3vl_allava/environment/reference/qwen-vl-finetune/qwenvl/data/data_processor.py": "2c5ca288731fa74cd33d5082de2b4fe2e5c869603d221351fdd3ad4753701265",
+    "tasks/qwen3vl_allava/environment/reference/qwen-vl-finetune/qwenvl/data/rope2d.py": "97c9f8f49a3a1f782f6dacea538e3032fadfe24e5b60a630d3ae62053250542c",
+    "tasks/qwen3vl_allava/environment/reference/qwen-vl-finetune/qwenvl/train/argument.py": "f418404526a7781fc55bb678baa8c5187f49db9e202ac4af82f3c65c12f3787a",
+    "tasks/qwen3vl_allava/environment/reference/qwen-vl-finetune/qwenvl/train/train_qwen.py": "1b16b70d21074f90f8eaf5207707b088e904d5c0df79438875b311bbbc63e511",
+    "tasks/qwen3vl_allava/environment/reference/qwen-vl-finetune/qwenvl/train/trainer.py": "044955631eafb55f5c4e2da38cef51785da242ccab8d5f54df20bcd0e861d30f",
     "tasks/qwen3vl_allava/environment/workspace/bench/bench.json": "f940f2af03d98c57b64b1508e0589cb77cdee70ae6a5c7ae18206db8cffe30fe",
     "tasks/qwen3vl_allava/environment/workspace/bench/bench.py": "a09879aed3e41e93c36db5307cfaf8e4643276867851dff5f7e366563da9a0a9",
     "tasks/qwen3vl_allava/environment/workspace/bench/recipe.json": "ae1bfc6f8a9ae7108ef5e9ab8993c7c45af37b37766a56b286322547d5005269",
-    "tasks/qwen3vl_allava/environment/workspace/bench/worker.py": "d8b356ead4843d112d336e720215b48e28693deb1062567f785b4a7ba65bc742"
-  },
-  "provenance": "Public judge and recipe files matched to the frozen pilot and regrade. Manifest reconstructed after the run."
+    "tasks/qwen3vl_allava/environment/workspace/bench/worker.py": "d8b356ead4843d112d336e720215b48e28693deb1062567f785b4a7ba65bc742",
+    "tasks/qwen3vl_allava/tests/test.sh": "0097f2cd665b297f0804aac9db855294267778d68c1a7af29824d7452ee652f0",
+    "tasks/qwen3vl_allava/tests/verify.py": "909205dc3cc6e5028099f6dbe95edcd71d250badbf0b010394eccba74442c944"
+  }
 }

@@ -1,0 +1,29 @@
+{
+  "gate": "same_seed_trajectory",
+  "seed_checks": [
+    {
+      "seed_index": 0,
+      "seed": 948509342,
+      "reference_sha256": "c1c095b4f4e07b07dd686572e73f23e01353d5b9aec57e1cf23a02cccdea1a93",
+      "candidate_sha256": "3383149137571f72b0957178ba2ef1aca19cb88dda883696d5e23e92d541539a",
+      "structural_differences": [
+        "lr"
+      ],
+      "critical_t": 4.191796209660972,
+      "status": "INCORRECT"
+    },
+    {
+      "seed_index": 1,
+      "seed": 1739249497,
+      "reference_sha256": "cc70f8445b88ee9e7284fa2c06a60869af39afed7e2e3ed970da7b1a911c8f4c",
+      "candidate_sha256": "30a9a9f676ef019373448cfe9b472b9b0797d87e856bc6e48d02bcb25ab5c515",
+      "structural_differences": [
+        "lr"
+      ],
+      "critical_t": 4.191796209660972,
+      "status": "INCORRECT"
+    }
+  ],
+  "max_z": null,
+  "status": "INCORRECT"
+}
