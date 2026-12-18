@@ -53,6 +53,7 @@ def copy_source(source, dest):
         raise ValueError("Submission must be a regular directory")
     total = 0
     digest = hashlib.sha256()
+    files = {}
     for path in sorted(source.rglob("*")):
         relative = path.relative_to(source)
         if any(part in {".git", "__pycache__"} for part in relative.parts):
@@ -71,8 +72,30 @@ def copy_source(source, dest):
         data = path.read_bytes()
         target.write_bytes(data)
         target.chmod(0o755 if info.st_mode & 0o111 else 0o644)
-        digest.update(json.dumps([relative.as_posix(), hashlib.sha256(data).hexdigest()]).encode())
-    return digest.hexdigest()
+        files[relative.as_posix()] = hashlib.sha256(data).hexdigest()
+        digest.update(json.dumps([relative.as_posix(), files[relative.as_posix()]]).encode())
+    return digest.hexdigest(), json_hash(files)
+
+
+def json_hash(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+def tree_hash(root):
+    return json_hash({p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                      for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts})
+
+
+def judge_manifest():
+    task = "tasks/qwen3vl_allava/"
+    bench = Path("/opt/researchboost/ws/bench")
+    paths = {task + "tests/" + name: Path(__file__).with_name(name)
+             for name in ("test.sh", "verify.py")}
+    paths.update({task + "environment/workspace/bench/" + name: bench / name
+                  for name in ("bench.py", "bench.json", "recipe.json", "worker.py")})
+    paths.update({task + "environment/reference/" + p.relative_to(REFERENCE).as_posix(): p
+                  for p in REFERENCE.rglob("*") if p.is_file() and "__pycache__" not in p.parts})
+    return {"code": {name: hashlib.sha256(paths[name].read_bytes()).hexdigest() for name in sorted(paths)}}
 
 
 @contextmanager
@@ -111,10 +134,13 @@ def trajectory_gate(tree, evaluate, pack, seed_index):
     candidate = evaluate("trajectory", tree, pack["seeds"][seed_index])
     reference = pack["trajectories"][seed_index]
     differences = exact_difference(candidate, reference)
-    if differences:
-        return {"structural_differences": differences}
-    current = endpoints(candidate)
     calibration = pack["same_seed_calibration"]
+    result = {"seed_index": seed_index, "seed": pack["seeds"][seed_index],
+              "reference_sha256": json_hash(reference), "candidate_sha256": json_hash(candidate),
+              "structural_differences": differences, "critical_t": calibration["critical_t"]}
+    if differences:
+        return dict(result, status="INCORRECT")
+    current = endpoints(candidate)
     means = calibration["reference_mean"][seed_index]
     if set(current) != set(means):
         raise RuntimeError("The trajectory endpoint schema changed")
@@ -122,30 +148,26 @@ def trajectory_gate(tree, evaluate, pack, seed_index):
     for key, value in current.items():
         center = means[key]
         scale = calibration["predictive_scale"][key]
+        if not all(math.isfinite(x) for x in (value, center, scale)) or scale < 0:
+            raise ValueError(f"Invalid trajectory statistic: {key}")
         z[key] = abs(value - center) / scale if scale else (0.0 if value == center else None)
-    limit = calibration["critical_t"]
-    return {"z": z, "exceeds": any(value is None or value > limit for value in z.values()),
-            "max_z": max((value for value in z.values() if value is not None), default=None)}
+    exceeds = any(value is None or value > result["critical_t"] for value in z.values())
+    return dict(result, status="INCORRECT" if exceeds else "PASS", z=z, exceeds=exceeds,
+                max_z=max((v for v in z.values() if v is not None), default=None))
 
 
-def correctness(tree, evaluate, pack, *, details=False):
-    primary = trajectory_gate(tree, evaluate, pack, 0)
-    if "structural_differences" in primary:
-        return dict(primary, status="INCORRECT")
-    gates = [primary]
-    if primary["exceeds"]:
-        replay = trajectory_gate(tree, evaluate, pack, 1)
-        if "structural_differences" in replay:
-            return dict(replay, status="INCORRECT")
-        gates.append(replay)
-        if replay["exceeds"]:
-            result = {"status": "INCORRECT", "gate": "same_seed_trajectory",
-                      "max_z": max((gate["max_z"] for gate in gates if gate["max_z"] is not None), default=None)}
-            if details:
-                result["seed_checks"] = gates
-            return result
+def correctness(tree, evaluate, pack):
+    if len(set(pack["seeds"][:2])) != 2:
+        raise ValueError("Two distinct trajectory seeds are required")
+    gates = [trajectory_gate(tree, evaluate, pack, i) for i in (0, 1)]
+    result = {"gate": "same_seed_trajectory", "seed_checks": gates,
+              "max_z": max((g["max_z"] for g in gates if g.get("max_z") is not None), default=None)}
+    if any(g["status"] != "PASS" for g in gates):
+        return dict(result, status="INCORRECT")
     exact = pack.get("deterministic_record")
-    tier = "N1"
+    # Trajectory agreement alone cannot establish unchanged arithmetic precision.
+    # This candidate defers gradients into grouped FP32 sums, so use N2.
+    tier = "N2"
     if exact:
         # Some valid production kernels cannot run with deterministic algorithms.
         try:
@@ -158,11 +180,7 @@ def correctness(tree, evaluate, pack, *, details=False):
                     candidate_exact["state"]["hash"] == exact["state"]["hash"] and
                     candidate_exact["loss"] == exact["loss"]):
                 tier = "N0"
-    result = {"status": "PASS", "tier": tier, "max_z": gates[-1]["max_z"]}
-    if details:
-        result["seed_checks"] = gates
-    return result
-
+    return dict(result, status="PASS", tier=tier, measured_tier=tier)
 
 
 def final(tree, evaluate, pack):
@@ -257,9 +275,29 @@ def main():
             tree = root / "submission"
             tree.mkdir(mode=0o755)
             tree.chmod(0o755)
-            source_hash = copy_source(SUBMISSION, tree)
+            source_hash, source_digest = copy_source(SUBMISSION, tree)
             (LOGS / "submission-source.sha256").write_text(source_hash + "\n")
-            result = final(tree, evaluate, json.loads(PACK.read_text()))
+            manifest = LOGS / "judge-files.json"
+            write(manifest, judge_manifest())
+            pack = json.loads(PACK.read_bytes())
+            inputs = {"pack_sha256": hashlib.sha256(PACK.read_bytes()).hexdigest(),
+                      "holdout_sha256": tree_hash(PRIVATE / "data"),
+                      "seeds_sha256": json_hash([pack["seeds"], pack["timing_seed"]]),
+                      "calibration_sha256": json_hash(pack["same_seed_calibration"]),
+                      "reference_sha256": [json_hash(row) for row in pack["trajectories"]]}
+            records = []
+
+            def observe(mode, source, seed):
+                row = evaluate(mode, source, seed)
+                if mode == "trajectory":
+                    records.append(row)
+                    write(LOGS / "candidate-trajectories.json", records)
+                return row
+
+            result = final(tree, observe, pack)
+            result.update(source_digest=source_digest, source_sha256=source_hash,
+                          evaluator_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                          frozen_inputs=inputs)
         write(LOGS / "check.json", result)
         if result["status"] == "INVALID":
             raise RuntimeError("Reference timing drifted")

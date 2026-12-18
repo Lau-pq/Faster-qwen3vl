@@ -1,0 +1,7 @@
+{
+  "endpoints": [
+    {"name": "training_loss", "loss": "loss", "steps": [1, 25]},
+    {"name": "tail_loss", "loss": "loss", "steps": [17, 25]},
+    {"name": "first_nonzero_step", "loss": "realized_step", "steps": [2, 3]}
+  ]
+}
