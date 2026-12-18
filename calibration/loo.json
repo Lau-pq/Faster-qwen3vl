@@ -1,0 +1,298 @@
+{
+  "schema": "numerics-trajectory-loo@1",
+  "sigma_k": 3.0,
+  "reference_seeds": [
+    948509342,
+    1524346851,
+    1739249497,
+    1992694465,
+    2044698464,
+    2097500404
+  ],
+  "gate_seed": 948509342,
+  "sigma": {
+    "training_loss": {
+      "frozen": 0.02446887246906586,
+      "without seed 948509342": 0.027347302007388875,
+      "without seed 1524346851": 0.02729930268492834,
+      "without seed 1739249497": 0.012915115296620426,
+      "without seed 1992694465": 0.026934504957241527,
+      "without seed 2044698464": 0.02709578550280267,
+      "without seed 2097500404": 0.021743461381464206
+    },
+    "tail_loss": {
+      "frozen": 0.024286092985492787,
+      "without seed 948509342": 0.026981978071019968,
+      "without seed 1524346851": 0.02607941507444141,
+      "without seed 1739249497": 0.025468506900680355,
+      "without seed 1992694465": 0.024731633968462362,
+      "without seed 2044698464": 0.02595683225328164,
+      "without seed 2097500404": 0.014023806210333941
+    },
+    "first_nonzero_step": {
+      "frozen": 2.8450458745927216e-09,
+      "without seed 948509342": 2.901818507790309e-09,
+      "without seed 1524346851": 9.38926411597206e-10,
+      "without seed 1739249497": 3.095691439217317e-09,
+      "without seed 1992694465": 3.158902663411316e-09,
+      "without seed 2044698464": 3.179503845364819e-09,
+      "without seed 2097500404": 3.097154579001997e-09
+    }
+  },
+  "runs": [
+    {
+      "kind": "variant",
+      "root": "calibration/workers_6",
+      "expected": "equivalent",
+      "seeds": [
+        948509342,
+        1739249497
+      ],
+      "unpaired_seeds": [],
+      "judgments": [
+        {
+          "seed": 948509342,
+          "sigma": "frozen",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 948509342",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 1524346851",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 1739249497",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 1992694465",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 2044698464",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 2097500404",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "frozen",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 948509342",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 1524346851",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 1739249497",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 1992694465",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 2044698464",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 2097500404",
+          "verdict": "equivalent",
+          "ok": true,
+          "worst_endpoint": "training_loss",
+          "worst_in_sigma": 0.0
+        }
+      ],
+      "ok": true
+    },
+    {
+      "kind": "control",
+      "root": "calibration/lr_102",
+      "expected": "different",
+      "seeds": [
+        948509342,
+        1739249497
+      ],
+      "unpaired_seeds": [],
+      "judgments": [
+        {
+          "seed": 948509342,
+          "sigma": "frozen",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 21.16342824349918
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 948509342",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 20.74937631514941
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 1524346851",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 64.12741560223206
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 1739249497",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 19.44991140061089
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 1992694465",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 19.060708933457395
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 2044698464",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 18.93720754707808
+        },
+        {
+          "seed": 948509342,
+          "sigma": "without seed 2097500404",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 19.440722986389762
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "frozen",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 20.80546791247505
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 948509342",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 20.39841929963862
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 1524346851",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 63.04275811420205
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 1739249497",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 19.12093366395845
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 1992694465",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 18.738314206059158
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 2044698464",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 18.616901734417176
+        },
+        {
+          "seed": 1739249497,
+          "sigma": "without seed 2097500404",
+          "verdict": "different",
+          "ok": true,
+          "worst_endpoint": "first_nonzero_step",
+          "worst_in_sigma": 19.11190066348968
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "variant_rejections": "0 of 14 judgments",
+  "control_passes": "0 of 14 judgments",
+  "problems": [],
+  "ok": true
+}

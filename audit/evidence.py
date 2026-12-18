@@ -43,6 +43,8 @@ def compare(a, b):
 def check():
     report = read(OUT / "check.json")
     assert report["status"] == "PASS" and report["final"] is True
+    assert report["correctness"]["status"] == "PASS"
+    assert report["correctness"]["max_z"] == max(g["max_z"] for g in report["correctness"]["seed_checks"])
     manifest = OUT / "judge-files.json"
     assert sha(manifest) == report["evaluator_sha256"]
     for name, value in read(manifest)["code"].items():
@@ -96,11 +98,22 @@ def check():
     assert 0 <= timing["reference_spread"] <= 0.03 and timing["speedup"] > timing["minimum_measurable_speedup"]
     regression = read(OUT / "multigroup.json")
     assert regression["test_sha256"] == sha(Path("audit/multigroup.py"))
-    assert regression["non_first_lt_keys"] and len(regression["cases"]) == 4
+    assert regression["non_first_lt_keys"] and regression["device"] == "NVIDIA L20"
+    assert {case["case"] for case in regression["cases"]} == {"single", "long", "patch_split", "loss_split"}
+    long = next(case for case in regression["cases"] if case["case"] == "long")
+    assert long["limits"] == [3072, 2048, 2048] and sum(g[0] for g in long["groups_T_P_R"]) == 3852
+    assert any(k[3] == long["groups_T_P_R"][-1][0] for k in regression["non_first_lt_keys"])
     for case in regression["cases"]:
         assert (len(case["groups_T_P_R"]) == 1) == (case["case"] == "single")
-        assert len(case["repeats"]) == 3
+        assert len(case["repeats"]) == 3 and case["vision_tensors"] == 315 and case["total_tensors"] == 625
         assert all(r["all_flat_gradients_bitwise"] and not r["vision_mismatches"] for r in case["repeats"])
+    negative = read(CONTROL / "race-control.json")
+    assert negative["test_sha256"] == regression["test_sha256"]
+    assert len(negative["cases"]) == len(regression["cases"])
+    for bad, good in zip(negative["cases"], regression["cases"]):
+        assert bad["case"] == good["case"] and bad["groups_T_P_R"] == good["groups_T_P_R"]
+        if bad["case"] == "long":
+            assert [len(row["vision_mismatches"]) for row in bad["repeats"]] == [64, 90, 87]
     print("Source, judge, reference calibration, both seeds, controls and reported speedup verified.")
     return rows
 
@@ -180,6 +193,7 @@ def deterministic_row(arm, i):
     assert row["seed"] == base["seed"]
     assert row["updates"] == 24 and row["data"] == base["data"] and len(row["data"]) == 192
     assert row["state"]["layout"] == base["state"]["layout"]
+    assert row["state"]["hash"] and all(math.isfinite(value) for value in row["loss"])
     factor = 1.02 if arm == "lr_102" else 1.0
     compare([[g[0] * factor for g in step] for step in base["lr"]],
             [[g[0] for g in step] for step in row["lr"]])
