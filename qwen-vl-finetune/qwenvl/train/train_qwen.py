@@ -93,11 +93,18 @@ def set_model(model_args, model):
 def train(attn_implementation="flash_attention_2"):
     global local_rank
 
+    if int(os.environ.get("WORLD_SIZE", "1")) != 1 or (
+        torch.distributed.is_initialized() and torch.distributed.get_world_size() != 1
+    ):
+        raise RuntimeError("FastTrainer requires world size 1 and does not synchronize gradients")
+
     parser = transformers.HfArgumentParser(
         (ModelArguments, DataArguments, TrainingArguments)
     )
     model_args, data_args, training_args = parser.parse_args_into_dataclasses()
 
+    if training_args.world_size != 1 or training_args.n_gpu != 1:
+        raise RuntimeError("FastTrainer requires one GPU per training job")
     local_rank = training_args.local_rank
     os.makedirs(training_args.output_dir, exist_ok=True)
 
