@@ -499,7 +499,7 @@ class LtGemm:
                 algo, La, Lb, Lc, wsz = ent
                 ws = self._workspace(stream, wsz)
                 rc = self.lib.cublasLtMatmul(self.h, self.desc_wg, ctypes.byref(self.alpha), ctypes.c_void_p(X.data_ptr()), La,
-                                             ctypes.c_void_p(dY.data_ptr()), Lb, ctypes.byref(self.beta if first else self.one),
+                                             ctypes.c_void_p(dY.data_ptr()), Lb, ctypes.byref(self.beta if first else self.alpha),
                                              ctypes.c_void_p(G.data_ptr()), Lc, ctypes.c_void_p(G.data_ptr()), Lc,
                                              ctypes.byref(algo), ctypes.c_void_p(ws.data_ptr()), ctypes.c_size_t(wsz),
                                              ctypes.c_void_p(stream))

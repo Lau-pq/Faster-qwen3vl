@@ -1,16 +1,16 @@
 """Hand-scheduled forward/backward for Qwen3-VL full fine-tuning (vision tower, mergers and LLM).
 
 The computation is the one performed by the reference HF graph under BF16 autocast with
-flash-attention-2 varlen attention: same parameters, same rounding points for BF16 tensors, FP32
-where the reference uses FP32.  What changes is the schedule:
+flash-attention-2 varlen attention. Grouped FP32 weight-gradient sums change BF16 rounding
+relative to per-microbatch accumulation (N2).
   * no autograd / no recomputation: activations are kept and the backward pass is written out;
   * fused elementwise kernels (residual + RMSNorm, q/k-norm + mRoPE, SwiGLU, cross entropy, ...);
   * q/k/v and gate/up weights are views of one contiguous buffer: the forward keeps the reference's
     per-projection GEMMs (bitwise-identical forward), the backward uses single fused GEMMs;
   * weight gradients are deferred: each micro-batch runs its own forward and activation-gradient
     backward pass, keeping the GEMM operands (inputs X and output gradients dY) of every weight; at the
-    end of the accumulation window each weight gradient sum_i dY_i^T X_i is formed by one GEMM over the
-    tokens of all micro-batches (FP32 accumulation, one rounding) and written once into flat storage;
+    end of each window group each weight gradient sum_i dY_i^T X_i is formed by one GEMM over the
+    tokens of the group (FP32 accumulation, one rounding) and written once into flat storage;
   * logits are only formed for positions whose shifted label is not ignored (others have zero
     loss weight and therefore zero gradient);
   * no host synchronisation inside a micro-batch.
@@ -1222,6 +1222,10 @@ class FastQwen3VL:
         if ctx.llm_flushed:
             # language-model weight gradients were formed on the side stream during the last backward;
             # the last micro-batch's vision backward runs here on the main stream
+            # Both streams add to pos_gE. Join prior vision work before the
+            # last backward (or the flush if this micro-batch has no image).
+            if ctx.vb_ev is not None:
+                main.wait_event(ctx.vb_ev)
             if ctx.pending_vb:
                 pend = ctx.pending_vb
                 ctx.pending_vb = None
@@ -1235,10 +1239,7 @@ class FastQwen3VL:
         norm_events = getattr(ctx, "norm_events", None) or []
         ctx.norm_events = []
         if final and norm_events:
-            # wait only for the vision backward (side stream) before the vision part of the pass; the
-            # sums of squares of the language-model ranges are computed on this stream as the side stream
-            # finishes their weight gradients
-            main.wait_event(ctx.vb_ev) if getattr(ctx, "vb_ev", None) is not None else None
+            # Prior vision work has joined above. LLM weight gradients can still overlap.
             self._flush_vision(gi, first)
             st = main.cuda_stream
             for k, ev in norm_events:
@@ -1254,6 +1255,10 @@ class FastQwen3VL:
             main.wait_event(ctx.side_ev)
             ctx.side_ev = None
         self._flush_vision(gi, first)
+        if gi + 1 < len(ctx.groups):
+            # The next group's side-stream forward reuses wb_* from offset
+            # zero. Its writes must follow every read in this group's flush.
+            self._side_stream().wait_event(main.record_event())
         ctx.first = False
 
     @staticmethod
