@@ -220,7 +220,12 @@
     "sessions": [
       "sessions/01-claude.sanitized.jsonl.gz"
     ],
-    "call_index": "calls.tsv"
+    "call_index": "calls.tsv",
+    "candidate_recordings": [
+      "candidate/seed-1739249497.r0.json",
+      "candidate/seed-948509342.r0.json"
+    ],
+    "trajectory_report": "trajectory.json"
   },
   "redaction_report": {
     "counts": {

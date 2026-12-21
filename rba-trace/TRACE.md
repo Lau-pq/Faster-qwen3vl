@@ -28,6 +28,8 @@ Harbor ran for 10 hours. The first and last timestamped session events span 598.
 - `final_check`: [`final_check.json`](final_check.json)
 - `sessions`: [`sessions/01-claude.sanitized.jsonl.gz`](sessions/01-claude.sanitized.jsonl.gz)
 
+The official case checker looks for numerical evidence next to the final verdict. This archive includes byte-for-byte copies of the [two candidate recordings](candidate/) and [trajectory report](trajectory.json) from [results](../results/). These are the supplemental deterministic checks on the corrected implementation. The [audit notes](../audit/README.md) explain how they differ from the Harbor training checks.
+
 ## Tool Call Breakdown
 
 | Tool | Calls |
