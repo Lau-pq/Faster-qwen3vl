@@ -13,6 +13,8 @@
 
 Claude Opus 5.5 developed the initial implementation in a 10-hour Claude Code run with ReClaude and Harbor. The submitted version includes subsequent audit fixes and a fresh evaluation. The original 11.716× measurement predates the fixes and is superseded. [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent) · [Corrected source](https://github.com/Lau-pq/Faster-qwen3vl/tree/004c6df5f7ad0fe3e22873f46b7ea8dc92862e0a) · [Harbor report](results/check.json)
 
+[Optimization trace](rba-trace/TRACE.md) · [Reconstructed work log](rba-trace/WORK_LOG.md) · [Tool call index](rba-trace/calls.tsv) · [Sanitized Claude Code session](rba-trace/sessions/01-claude.sanitized.jsonl.gz)
+
 ## What changed
 
 - **Model execution.** Use a custom forward and backward path for the vision tower, merger, and language model, retaining activations and overlapping parts of the vision and language computation on CUDA streams. [Model](qwen-vl-finetune/qwenvl/train/fast_model.py)

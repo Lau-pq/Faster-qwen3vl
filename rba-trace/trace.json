@@ -1,0 +1,254 @@
+{
+  "schema": "rba-trace@1",
+  "task": "qwen3vl_allava",
+  "exported_at_utc": "2026-12-21T04:27:45Z",
+  "engines": [
+    "claude"
+  ],
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "final_verdict": {
+    "status": "PASS",
+    "final": true,
+    "speedup": 11.051331078006383,
+    "reference_s_per_iter": null,
+    "candidate_s_per_iter": null,
+    "measured_tier": "N2",
+    "verdict": null,
+    "evaluator_sha256": "2ace4ad65f276cfde91b8c4f468786eaf18d6a34c14526689857b893f43c24ec",
+    "source_digest": "19ecca5cf3f87e3ebb6826e164aa76c4e30b7bec3a5cdcf487a7261146dd3427",
+    "peak_memory": null
+  },
+  "telemetry": {
+    "session_count": 1,
+    "llm_requests": 547,
+    "input_tokens": 270413645,
+    "cached_input_tokens": 268610273,
+    "output_tokens": 1369066,
+    "reasoning_tokens": 0,
+    "tool_calls_total": 556,
+    "tool_calls_by_name": {
+      "mcp__harbor_trial__shell": 556
+    },
+    "first_timestamp": "2026-12-04T04:46:45.674000+00:00",
+    "last_timestamp": "2026-12-04T14:44:59.849000+00:00",
+    "elapsed_minutes": 598.24,
+    "raw_kb": 5221.9,
+    "compressed_kb": 626.64
+  },
+  "rounds": [
+    {
+      "index": 1,
+      "heading": "Baseline on the public recipe",
+      "outcome": "baseline",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 2,
+      "heading": "Measure launch overhead",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 3,
+      "heading": "Failed Triton compilation and NVRTC alternative",
+      "outcome": "failed_or_reverted",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 4,
+      "heading": "Custom model and trainer",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 5,
+      "heading": "Defer weight gradients across the window",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 6,
+      "heading": "Reduce launch costs and time the first implementation",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 7,
+      "heading": "OOM and NaN investigation",
+      "outcome": "failed_or_reverted",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 8,
+      "heading": "Repeat the public checks",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 9,
+      "heading": "Pipeline vision on a second CUDA stream",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 10,
+      "heading": "Overlap clipping and optimizer work",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 11,
+      "heading": "Tune input-gradient GEMMs and reduce timing spikes",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 12,
+      "heading": "Rejected full-window packing and front-loaded vision",
+      "outcome": "failed_or_reverted",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 13,
+      "heading": "Reset the scratch tree and isolate end-of-update costs",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 14,
+      "heading": "Schedule optimizer work around the next forward",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 15,
+      "heading": "Output projection and patch embedding",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 16,
+      "heading": "Search vision and decoder forward configurations",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 17,
+      "heading": "Tune strided gate and up projections",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 18,
+      "heading": "Overlap vision AdamW by block",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 19,
+      "heading": "Pair decoder backwards",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 20,
+      "heading": "Share the output projection across a pair",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 21,
+      "heading": "Pair vision work and examine numerical changes",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 22,
+      "heading": "Test joint decoder forwards",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 23,
+      "heading": "Last submission update",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 24,
+      "heading": "Unsubmitted experiment at the deadline",
+      "outcome": "iteration",
+      "max_mentioned_speedup": null
+    },
+    {
+      "index": 25,
+      "heading": "Review summary",
+      "outcome": "note",
+      "max_mentioned_speedup": null
+    }
+  ],
+  "sessions": [
+    {
+      "engine": "claude",
+      "export_file": "sessions/01-claude.sanitized.jsonl.gz",
+      "lines_total": 5014,
+      "lines_parsed": 5014,
+      "raw_bytes": 5347228,
+      "compressed_bytes": 641679,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "llm_requests": 547,
+      "input_tokens": 270413645,
+      "cached_input_tokens": 268610273,
+      "output_tokens": 1369066,
+      "reasoning_tokens": 0,
+      "tool_calls_total": 556,
+      "tool_calls_by_name": {
+        "mcp__harbor_trial__shell": 556
+      },
+      "first_timestamp": "2026-12-04T04:46:45.674000+00:00",
+      "last_timestamp": "2026-12-04T14:44:59.849000+00:00",
+      "elapsed_minutes": 598.24
+    }
+  ],
+  "artifacts": {
+    "work_log": "WORK_LOG.md",
+    "final_check": "final_check.json",
+    "sessions": [
+      "sessions/01-claude.sanitized.jsonl.gz"
+    ],
+    "call_index": "calls.tsv"
+  },
+  "redaction_report": {
+    "counts": {
+      "path:generic": 1
+    },
+    "residual_secret_hits": 0,
+    "preprocessing": {
+      "description": "See TRACE.md for redactions before the RBA exporter. One row retained per input line.",
+      "source_lines": 5014,
+      "wire_message_copies_masked": 562,
+      "wire_input_copies_masked": 556,
+      "duplicate_tool_outputs_masked": 555,
+      "attachment_payloads_masked": 31
+    }
+  },
+  "provenance": {
+    "work_log": "Retrospective reconstruction from the archived session. No original WORK_LOG.md found.",
+    "exporter_commit": "cf00c944076289e32e602263198877815bad8dc1",
+    "agent_execution_utc": {
+      "start": "2026-12-04T04:46:45.133506Z",
+      "end": "2026-12-04T14:46:45.563867Z"
+    },
+    "tool_results": 555,
+    "unreturned_call": 556,
+    "last_submission_call": 548,
+    "session_source_commit": "a1767fdf5743989fe8354be16d41fead936f71f2",
+    "session_source_digest": "d3d8c62541424dfdf1a75ea2bdcee0c1db1f64aacab335cd171f4e31f8c5f451",
+    "final_check_scope": "Post-review replay on 2026-12-18, outside the recorded agent session.",
+    "final_check_source_commit": "004c6df5f7ad0fe3e22873f46b7ea8dc92862e0a"
+  }
+}
